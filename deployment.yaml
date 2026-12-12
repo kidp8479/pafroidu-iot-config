@@ -1,0 +1,65 @@
+#******************************************************************************#
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    deployment.yaml                                    :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: pafroidu <pafroidu@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/12/12 16:00:00 by pafroidu          #+#    #+#              #
+#    Updated: 2026/12/12 16:00:00 by pafroidu         ###   ########.fr        #
+#                                                                              #
+#******************************************************************************#
+
+# The app of part 3, deployed by Argo CD in the dev namespace.
+# Wil's image answers {"status":"ok", "message": "v1"} on port 8888.
+# To switch version, change the image tag (v1 <-> v2), commit and push:
+# Argo CD sees the new commit and updates the pod.
+
+---
+# The Deployment keeps one pod of the app running, and replaces it when
+# the pod template changes (new image tag).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: playground
+  namespace: dev
+  labels:
+    app.kubernetes.io/name: playground
+spec:
+  replicas: 1
+  # Which pods this Deployment owns: those with this label.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: playground
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: playground
+    spec:
+      containers:
+        - name: playground
+          image: wil42/playground:v1
+          ports:
+            # The image listens on 8888 (its PORT env var).
+            - containerPort: 8888
+
+---
+# The Service gives the pod a stable entry point. Type LoadBalancer: in
+# K3s, ServiceLB opens port 8888 on the node and sends the traffic to the
+# pod. K3d maps port 8888 of the VM to that node port.
+# VM:8888 -> serverlb -> node:8888 -> Service -> pod:8888
+apiVersion: v1
+kind: Service
+metadata:
+  name: playground
+  namespace: dev
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: playground
+  ports:
+    - protocol: TCP
+      # Port opened on the node (and on the Service).
+      port: 8888
+      # Port of the container.
+      targetPort: 8888
