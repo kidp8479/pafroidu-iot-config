@@ -1,14 +1,14 @@
-#******************************************************************************#
+# **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
 #    deployment.yaml                                    :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: pafroidu <pafroidu@student.42.fr>          +#+  +:+       +#+         #
+#    By: fox <fox@student.42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/12 16:00:00 by pafroidu          #+#    #+#              #
-#    Updated: 2026/12/12 16:00:00 by pafroidu         ###   ########.fr        #
+#    Updated: 2026/12/18 15:37:32 by fox              ###   ########.fr        #
 #                                                                              #
-#******************************************************************************#
+# **************************************************************************** #
 
 # The app of part 3, deployed by Argo CD in the dev namespace.
 # Wil's image answers {"status":"ok", "message": "v1"} on port 8888.
@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: playground
-          image: wil42/playground:v1
+          image: wil42/playground:v2
           ports:
             # The image listens on 8888 (its PORT env var).
             - containerPort: 8888
