@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
         - name: playground
-          image: wil42/playground:v2
+          image: wil42/playground:v1
           ports:
             # The image listens on 8888 (its PORT env var).
             - containerPort: 8888
